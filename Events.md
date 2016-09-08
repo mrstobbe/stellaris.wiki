@@ -84,13 +84,13 @@ Everyday example:
 Conditional (with overriding `show_sound`)
 
     desc = {
-       text = somelocalizationkey_a
-       showsound = event_first_contact_xenophile_advisor
+       text = [some description localization key]
+       show_sound = event_first_contact_xenophile_advisor
        trigger = { [trigger conditions] }
     }
     desc = {
-       text = somelocalizationkey_b
-       showsound = event_first_contact_neutral_advisor
+       text = [some other description localization key]
+       show_sound = event_first_contact_neutral_advisor
        trigger = { [trigger conditions] }
     }
 

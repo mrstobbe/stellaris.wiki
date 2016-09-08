@@ -55,13 +55,43 @@ Let's say you have an event definition file called `events/mymod_capital_events.
     }
 
 This can be triggered (see [Triggers](#triggers)) in two ways, but most likely, for this particular example you would want it to be triggered when an attacking army successfully takes a player's capital planet. To do this, you would need some sort of `common/on_actions/*.txt` file. We'll pretend the file is called `common/on_actions/mymod_on_actions.txt` and looks like:
+
     on_planet_attackers_win = {
        events = {
           mymod_capital.1
        }
     }
 
-Now, every time **any** planet is invaded, the mymod_capital.1 event will have it's `trigger` block evaluated, and, if the result is `true` (aka `yes`), then the dialog box will display with the two options for the user to select.
+Now, every time _any_ planet is invaded, the `mymod_capital.1` event will have it's `trigger` block evaluated, and, iff the result is `true` (aka `yes`), then the dialog box will display with the two options for the user to select.
+
+### Simple Example of a Hidden Event
+The primary purpose of a hidden event is to apply non-visible/interactive effects to the universe/country/planet/etc under specific conditions. All they require is the parameter `hide_window = yes` to execute silently. They don't necessarily require any localization or text as, general speaking, there is no hint of them happening for the player. Likewise, they don't require `option` definitions or visual element definitions as the player doesn't actually interact with them.
+
+We can change the [Simple Example of a Dialog Box Event](#simple-example-of-a-dialog-box-event) to be "hidden" and, maybe other than wondering where their newly acquired resources came from, the user would be non-the-wiser. Let's change `events/mymod_capital_events.txt` to look like...
+
+    namespace = mymod_capital
+
+    # It's a plant scoped event (see further below)
+    planet_event = {
+       id = mymod_capital.1
+       hide_window = yes
+       triggered_only = yes
+       trigger = {
+          is_capital = yes
+          owner = {
+             is_ai = no
+          }
+       }
+
+      # immediate = { } is an effects block that runs when the event trigger conditions are met,
+      # but _before_ the dialog box is shown (if applicable). As just implied, it can be used with
+      # interactive events.
+      immediate = {
+         add_minerals = 325
+         add_energy = 250
+      }
+
+Assuming `common/on_actions/mymod_on_actions.txt` is left untouched, when the user's capital planet is occupied they will immediately, but silently, gain 325 minerals and 250 energy.
 
 
 ## Triggers

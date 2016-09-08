@@ -42,17 +42,27 @@ Let's say you have an event definition file called `events/mymod_capital_events.
        option = {
           # name is the actual label text to be displayed for the button. Localization is assumed
           # We'll pretend that my_capital.1.save_minerals is "Save the minerals!"
-          name = my_capital.1.save_minerals
+          name = mymod_capital.1.save_minerals
           # Effectively, the option block is a hybrid effects block with some special definitions including "name" and every definition that is an actual effect will be fired when the user clicks on the button.
           add_minerals = 750
        }
 
        option = {
-          # Similar to the first option and we'll pretend that my_capital.1.save_minerals is "Save the minerals!"
-          name = my_capital.1.save_credits
+          # Similar to the first option and we'll pretend that my_capital.1.save_minerals is "Save the energy credits!"
+          name = mymod_capital.1.save_credits
           add_energy = 500
        }
     }
+
+This can be triggered (see [Triggers](#triggers)) in two ways, but most likely, for this particular example you would want it to be triggered when an attacking army successfully takes a player's capital planet. To do this, you would need some sort of `common/on_actions/*.txt` file. We'll pretend the file is called `common/on_actions/mymod_on_actions.txt` and looks like:
+    on_planet_attackers_win = {
+       events = {
+          mymod_capital.1
+       }
+    }
+
+Now, every time **any** planet is invaded, the mymod_capital.1 event will have it's `trigger` block evaluated, and, if the result is `true` (aka `yes`), then the dialog box will display with the two options for the user to select.
+
 
 ## Triggers
 ### Manual Triggers

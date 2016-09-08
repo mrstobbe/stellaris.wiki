@@ -4,7 +4,7 @@ Events run arbitrary effects and/or display an interactable dialog at predetermi
 ## Contents
 * [Overview](#overview)
 * [Definition Syntax](#syntax)
-  * [Simple Syntax Example](#simple-syntax-example)
+  * [Simple Example of a Dialog Box Event](#simple-example-of-a-dialog-box-event)
 * [Triggers](#triggers)
 
 ## Overview
@@ -13,16 +13,44 @@ Events are stored in `/events/*.txt` and can have one of several different scope
 ## Definition Syntax
 New events must be namespaced to be valid. If a namespace isn't specified, `logs/errors.log` will include a line about an invalid event ID (it took me forever to figure out this).
 
-### Simple Syntax Example
+### Simple Example of a Dialog Box Event
 Let's say you have an event definition file called `events/mymod_capital_events.txt`. It might look like:
 
     namespace = mymod_capital
 
+    # It's a plant scoped event (see further below)
     planet_event = {
+       # The id must be in the same "namespace" as defined at the beginning of the file
        id = mymod_capital.1
+       # Triggered only means that this event is only evaluated when manually triggered or via an on_action trigger (see below)
        is_triggered_only = yes
-       title = {
+       # We assume that there's localization text for these. Let's say they are title = "Empire Capital Lost" and desc = "We've lost our empire's capital to invaders but we have time to save some precious resources. What would you like to save?"
+       title = mymod_capital.1.title
+       desc = mymod_capital.1.desc
+       # I just chose an arbitrary but registered picture here
+       picture = GFX_evt_psionics
 
+       # trigger = { } is a conditions block and the event will only fire if it evaluates to true
+       trigger = {
+          is_capital = yes
+          owner = {
+             is_ai = no
+          }
+       }
+
+       # Each option the player has when the dialog box pops up. The first (valid) one is default (ENTER key)
+       option = {
+          # name is the actual label text to be displayed for the button. Localization is assumed
+          # We'll pretend that my_capital.1.save_minerals is "Save the minerals!"
+          name = my_capital.1.save_minerals
+          # Effectively, the option block is a hybrid effects block with some special definitions including "name" and every definition that is an actual effect will be fired when the user clicks on the button.
+          add_minerals = 750
+       }
+
+       option = {
+          # Similar to the first option and we'll pretend that my_capital.1.save_minerals is "Save the minerals!"
+          name = my_capital.1.save_credits
+          add_energy = 500
        }
     }
 

@@ -4,7 +4,7 @@ Events run arbitrary effects and/or display an interactable dialog at predetermi
 ## Contents
 * [Overview](#overview)
 * [Definition Syntax](#syntax)
-  * [Simple Example](#syntax-example)
+  * [Simple Syntax Example](#simple-syntax-example)
 * [Triggers](#triggers)
 
 ## Overview
@@ -13,7 +13,7 @@ Events are stored in `/events/*.txt` and can have one of several different scope
 ## Definition Syntax
 New events must be namespaced to be valid. If a namespace isn't specified, `logs/errors.log` will include a line about an invalid event ID (it took me forever to figure out this).
 
-### Simple Example
+### Simple Syntax Example
 Let's say you have an event definition file called `events/mymod_capital_events.txt`. It might look like:
 
     namespace = mymod_capital

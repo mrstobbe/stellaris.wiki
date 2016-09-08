@@ -1,9 +1,10 @@
-# Events
+# Stellaris Modding: Events
 Events run arbitrary effects and/or display an interactable dialog at predetermined times. They may be triggered by "`on_actions` events", triggered daily automatically, or triggered manually.
 
 ## Contents
 * [Overview](#overview)
 * [Definition Syntax](#syntax)
+  * [Schema](#schema)
   * [Simple Example of a Dialog Box Event](#simple-example-of-a-dialog-box-event)
   * [Simple Example of a Hidden Event](#simple-example-of-a-hidden-event)
 * [Triggers](#triggers)
@@ -76,6 +77,9 @@ Usually `title` would be simply set to a localization key. However, `title` can 
 
 #### desc
 `desc` is similar to `title` in most senses, but is displayed as the standard "bulk" text for the dialog box. It can be conditional as well. In addition to being able to conditionally define it, I have seen it override the parent `show_sound` property which implies that it might be able to override other properties as well.
+
+#### picture
+`picture` defines which registered [graphic](Graphic).
 
 Everyday example:
 

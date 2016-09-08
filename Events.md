@@ -23,7 +23,8 @@ New events must be namespaced to be valid. If a namespace isn't specified, `logs
        diplomatic = [bool (TODO: Can be conditional block?)]
        hide_window = [bool (TODO: Can be conditional block?)]
        is_triggered_only = [bool (TODO: Can be conditional block?)]
-
+       location = [unknown]
+       picture_data = [picture_data block]
        immediate = [effects block (TODO: Can be conditional block?)]
 
        option = [option block]
@@ -40,7 +41,7 @@ Event scope can be one of the following:
 
 Generally speaking, the event definition for a specific scope is `[scope]_event = { ... }`. For example, a "country" level event would have a definition of `country_event = { ... }`. The only exception to this is "_global_" for which the definition must be `event = { ... }`.
 
-## id
+#### id
 `id` appears to must be a string followed by a number. The string itself represents the `namespace` and `namespace = [prefix]` must exist at the beginning of the event(s) definition file for it to be usable. Honestly, like many of the engines "features" it seems like a half-idea hacked into a half capable system.
 
 File example:
@@ -54,6 +55,23 @@ File example:
 
 ... and later `mymod_something.1` should always be referenced as exactly that. There is no actual concept of namespaces, rather, it's just a prefix definition undoubtedly used to hold the numeric entries in a specific "named" table (or so I assume).
 
+#### title
+The title is only used when `hide_window = no` or is not set. It is a localized string that is the dialog box's _title_. However, if `diplomatic = yes` the actual window title appears to always be "Incoming Transmission" and the `title` definition is used as a header just above the description.
+
+Usually `title` would be simply set to a localization key. However, `title` can be conditional. To do this, multiple title blocks should be defined similar to...
+
+    title = {
+        title = [some title localization key]
+        trigger = {
+           [conditions required]
+        }
+    }
+    title = {
+        title = [some other title localization key]
+        trigger = {
+           [conditions required that are mutually exclusive to the previous]
+        }
+    }
 
 ### Simple Example of a Dialog Box Event
 Let's say you have an event definition file called `events/mymod_capital_events.txt`. It might look like:

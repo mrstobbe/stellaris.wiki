@@ -1,10 +1,11 @@
 # Events
-Events run arbitrary effects and/or display an interactable dialog at predetermined times. They may be triggered by "global events", or triggered manually.
+Events run arbitrary effects and/or display an interactable dialog at predetermined times. They may be triggered by "`on_actions` events", triggered daily automatically, or triggered manually.
 
 ## Contents
 * [Overview](#overview)
 * [Definition Syntax](#syntax)
   * [Simple Example of a Dialog Box Event](#simple-example-of-a-dialog-box-event)
+  * [Simple Example of a Hidden Event](#simple-example-of-a-hidden-event)
 * [Triggers](#triggers)
 
 ## Overview
@@ -12,6 +13,47 @@ Events are stored in `/events/*.txt` and can have one of several different scope
 
 ## Definition Syntax
 New events must be namespaced to be valid. If a namespace isn't specified, `logs/errors.log` will include a line about an invalid event ID (it took me forever to figure out this).
+
+### Schema
+    [event_scope]_event = {
+       id = [string]
+       title = [localized string or trigger conditional block]
+       desc = [localized string or trigger conditional block]
+       picture = [GFX entry reference (TODO: Can be conditional block?)]
+       diplomatic = [bool (TODO: Can be conditional block?)]
+       hide_window = [bool (TODO: Can be conditional block?)]
+       is_triggered_only = [bool (TODO: Can be conditional block?)]
+
+       immediate = [effects block (TODO: Can be conditional block?)]
+
+       option = [option block]
+    }
+
+#### event_scope
+Event scope can be one of the following:
+* _global_
+* `country`
+* `planet`
+* `fleet`
+* `ship`
+* (TODO: Others?)
+
+Generally speaking, the event definition for a specific scope is `[scope]_event = { ... }`. For example, a "country" level event would have a definition of `country_event = { ... }`. The only exception to this is "_global_" for which the definition must be `event = { ... }`.
+
+## id
+`id` appears to must be a string followed by a number. The string itself represents the `namespace` and `namespace = [prefix]` must exist at the beginning of the event(s) definition file for it to be usable. Honestly, like many of the engines "features" it seems like a half-idea hacked into a half capable system.
+
+File example:
+
+    namespace = mymod_something
+
+    event = {
+       id = mymod_something.1
+       ...
+    }
+
+... and later `mymod_something.1` should always be referenced as exactly that. There is no actual concept of namespaces, rather, it's just a prefix definition undoubtedly used to hold the numeric entries in a specific "named" table (or so I assume).
+
 
 ### Simple Example of a Dialog Box Event
 Let's say you have an event definition file called `events/mymod_capital_events.txt`. It might look like:

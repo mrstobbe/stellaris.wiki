@@ -23,6 +23,7 @@ New events must be namespaced to be valid. If a namespace isn't specified, `logs
        diplomatic = [bool (TODO: Can be conditional block?)]
        hide_window = [bool (TODO: Can be conditional block?)]
        is_triggered_only = [bool (TODO: Can be conditional block?)]
+       show_sound = [sound entry]
        location = [unknown]
        picture_data = [picture_data block]
        immediate = [effects block (TODO: Can be conditional block?)]
@@ -61,16 +62,36 @@ The title is only used when `hide_window = no` or is not set. It is a localized 
 Usually `title` would be simply set to a localization key. However, `title` can be conditional. To do this, multiple title blocks should be defined similar to...
 
     title = {
-        title = [some title localization key]
+        text = [some title localization key]
         trigger = {
            [conditions required]
         }
     }
     title = {
-        title = [some other title localization key]
+        text = [some other title localization key]
         trigger = {
            [conditions required that are mutually exclusive to the previous]
         }
+    }
+
+#### desc
+`desc` is similar to `title` in most senses, but is displayed as the standard "bulk" text for the dialog box. It can be conditional as well. In addition to being able to conditionally define it, I have seen it override the parent `show_sound` property which implies that it might be able to override other properties as well.
+
+Everyday example:
+
+    desc = somelocalizationkeyofsomesort
+
+Conditional (with overriding `show_sound`)
+
+    desc = {
+       text = somelocalizationkey_a
+       showsound = event_first_contact_xenophile_advisor
+       trigger = { [trigger conditions] }
+    }
+    desc = {
+       text = somelocalizationkey_b
+       showsound = event_first_contact_neutral_advisor
+       trigger = { [trigger conditions] }
     }
 
 ### Simple Example of a Dialog Box Event
